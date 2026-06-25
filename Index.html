@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>馥語美學 · 價目表</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:   #F2EDE6;
+    --sand:    #E5DDD4;
+    --warm:    #C4A882;
+    --brown:   #7A6352;
+    --deep:    #4A3B30;
+    --white:   #FDFAF7;
+    --accent:  #B8956A;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Noto Serif TC', serif;
+    color: var(--deep);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    padding: 52px 24px 36px;
+    background: var(--white);
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .logo-fy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .logo-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .logo-zh {
+    font-size: 15px;
+    letter-spacing: 6px;
+    color: var(--brown);
+    font-weight: 400;
+  }
+
+  .logo-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--warm);
+    font-weight: 300;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 8px;
+    font-weight: 400;
+    color: var(--warm);
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+
+  /* ── Tabs ── */
+  .tabs-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 32px 24px 0;
+    gap: 0;
+  }
+
+  .tab-btn {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--brown);
+    background: transparent;
+    border: 1px solid var(--sand);
+    padding: 12px 32px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .tab-btn:first-child { border-radius: 2px 0 0 2px; }
+  .tab-btn:last-child  { border-radius: 0 2px 2px 0; border-left: none; }
+
+  .tab-btn.active {
+    background: var(--deep);
+    color: var(--cream);
+    border-color: var(--deep);
+  }
+
+  .tab-btn:not(.active):hover {
+    background: var(--sand);
+  }
+
+  /* ── Panel ── */
+  .panels {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── Subtitle ── */
+  .panel-subtitle {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--warm);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  /* ── Section header ── */
+  .section-label {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--brown);
+    font-weight: 400;
+    background: var(--sand);
+    padding: 9px 0;
+    border-radius: 2px;
+    margin-bottom: 4px;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr th {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    font-weight: 500;
+    padding: 16px 8px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--sand);
+  }
+  thead tr th:first-child { text-align: left; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(196,168,130,0.18);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(229,221,212,0.45); }
+
+  tbody tr td {
+    padding: 18px 8px;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--deep);
+  }
+  tbody tr td:first-child { font-weight: 400; }
+
+  /* single-price column */
+  .price-col { text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; }
+
+  /* two-price columns */
+  .price-single, .price-triple {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+  .price-triple { color: var(--accent); }
+
+  /* ── Combo section ── */
+  .combo-wrap {
+    margin-top: 32px;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 40px 0 28px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sand);
+  }
+  .divider span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--warm);
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px 40px;
+    border-top: 1px solid var(--sand);
+    background: var(--white);
+  }
+
+  .services {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-bottom: 14px;
+  }
+
+  .service-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--brown);
+    padding: 0 16px;
+    border-right: 1px solid var(--sand);
+  }
+  .service-tag:last-child { border-right: none; }
+
+  .line-id {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--warm);
+  }
+
+  @media (max-width: 480px) {
+    .tab-btn { padding: 10px 18px; font-size: 12px; letter-spacing: 1px; }
+    tbody tr td { font-size: 14px; }
+    .price-col, .price-single, .price-triple { font-size: 16px; }
+    .logo-fy { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <span class="logo-fy">Fy</span>
+    <div class="logo-name">
+      <span class="logo-zh">馥 語 美 學</span>
+      <span class="logo-en">Beautiful every day</span>
+    </div>
+  </div>
+  <h1>Price List</h1>
+</header>
+
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="switchTab('waxing', this)">熱蠟除毛</button>
+  <button class="tab-btn" onclick="switchTab('iceSkin', this)">日式除毛</button>
+</div>
+
+<div class="panels">
+
+  <!-- ── WAXING PANEL ── -->
+  <div class="panel active" id="panel-waxing">
+    <p class="panel-subtitle">Waxing · 熱蠟除毛</p>
+
+
+    <span class="section-label">項 目</span>
+    <table>
+      <tbody>
+        <tr><td>腋 下</td><td class="price-col">$480</td></tr>
+        <tr><td>全 手</td><td class="price-col">$1,350</td></tr>
+        <tr><td>前 手</td><td class="price-col">$900</td></tr>
+        <tr><td>全 腿</td><td class="price-col">$1,650</td></tr>
+        <tr><td>小 腿</td><td class="price-col">$1,200</td></tr>
+        <tr><td>腹 部</td><td class="price-col">$800</td></tr>
+        <tr><td>背 部</td><td class="price-col">$1,350</td></tr>
+        <tr><td>私密處（VIO）</td><td class="price-col">$1,650</td></tr>
+      </tbody>
+    </table>
+
+    <div class="combo-wrap">
+      <span class="section-label">組 合</span>
+      <table>
+        <tbody>
+          <tr><td>前手 ＋ 腋下</td><td class="price-col">$1,200</td></tr>
+          <tr><td>小腿 ＋ 腋下</td><td class="price-col">$1,350</td></tr>
+          <tr><td>VIO ＋ 腋下</td><td class="price-col">$1,700</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── ICE SKIN PANEL ── -->
+  <div class="panel" id="panel-iceSkin">
+    <p class="panel-subtitle">日式除毛</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>項 目</th>
+          <th>單 堂</th>
+          <th>三 堂</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>鬍 子</td><td class="price-single">$550</td><td class="price-triple">$1,200</td></tr>
+        <tr><td>腋 下</td><td class="price-single">$550</td><td class="price-triple">$1,200</td></tr>
+        <tr><td>私密處全除（VIO）</td><td class="price-single">$1,800</td><td class="price-triple">$4,800</td></tr>
+        <tr><td>VIO ＋ 腋下</td><td class="price-single">$2,000</td><td class="price-triple">$5,700</td></tr>
+        <tr><td>前 手</td><td class="price-single">$1,000</td><td class="price-triple">$2,500</td></tr>
+        <tr><td>全 手</td><td class="price-single">$1,500</td><td class="price-triple">$4,050</td></tr>
+        <tr><td>腹 部</td><td class="price-single">$1,050</td><td class="price-triple">$2,800</td></tr>
+        <tr><td>小 腿</td><td class="price-single">$1,300</td><td class="price-triple">$3,500</td></tr>
+        <tr><td>全 腿</td><td class="price-single">$2,000</td><td class="price-triple">$5,700</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <div class="services">
+    <span class="service-tag">熱蠟除毛</span>
+    <span class="service-tag">日式除毛</span>
+    <span class="service-tag">私密乳暈粉嫩</span>
+  </div>
+  <p class="line-id">LINE : @933WSVKF</p>
+</footer>
+
+<script>
+  function switchTab(key, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + key).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
